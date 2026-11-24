@@ -1,4 +1,5 @@
-package ec.edu.istg.t11_listas_spooner
+package ec.edu.istg.t11_listas_spooner// Pantalla de detalle que recibe datos del dispositivo seleccionado mediante Intent
+
 
 import android.os.Bundle
 import android.widget.Button
