@@ -1,4 +1,5 @@
-package ec.edu.istg.t11_listas_spooner
+package ec.edu.istg.t11_listas_spooner// Adaptador personalizado para mostrar la cuadrícula adaptativa de seis libros
+
 // Adaptador personalizado que implementa el patrón ViewHolder para reciclar filas en ListView
 import android.content.Context
 import android.util.Log
