@@ -1,58 +1,65 @@
-package ec.edu.istg.t11_listas_spooner// Adaptador personalizado para mostrar la cuadrícula adaptativa de seis libros
+package ec.edu.istg.t11_listas_spooner
 
-// Adaptador personalizado que implementa el patrón ViewHolder para reciclar filas en ListView
-import android.content.Context
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.BaseAdapter
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 
 class DispositivoAdapter(
-    private val context: Context,
-    private val lista: List<Dispositivo>
-) : BaseAdapter() {
+    private val datos: MutableList<Dispositivo>,
+    private val alPulsar: (Dispositivo) -> Unit,
+    private val alMantener: (Int) -> Unit
+) : RecyclerView.Adapter<DispositivoAdapter.Vista>() {
 
-    companion object {
-        private const val TAG = "DispositivoAdapter"
-    }
+    inner class Vista(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val ivIcono: ImageView = itemView.findViewById(R.id.ivIcono)
+        val tvNombre: TextView = itemView.findViewById(R.id.tvNombre)
+        val tvDescripcion: TextView = itemView.findViewById(R.id.tvDescripcion)
 
-    override fun getCount(): Int = lista.size
-    override fun getItem(position: Int): Dispositivo = lista[position]
-    override fun getItemId(position: Int): Long = position.toLong()
-
-    override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-        val view: View
-        val holder: ViewHolder
-
-        if (convertView == null) {
-            Log.d(TAG, "Inflando nueva fila para posición $position")
-            view = LayoutInflater.from(context).inflate(R.layout.item_dispositivo, parent, false)
-            holder = ViewHolder(
-                view.findViewById(R.id.ivIcono),
-                view.findViewById(R.id.tvNombre),
-                view.findViewById(R.id.tvDescripcion)
-            )
-            view.tag = holder
-        } else {
-            Log.d(TAG, "Reciclando fila existente para posición $position")
-            view = convertView
-            holder = view.tag as ViewHolder
+        init {
+            itemView.setOnClickListener {
+                val pos = bindingAdapterPosition
+                if (pos != RecyclerView.NO_POSITION) {
+                    alPulsar(datos[pos])
+                }
+            }
+            itemView.setOnLongClickListener {
+                val pos = bindingAdapterPosition
+                if (pos != RecyclerView.NO_POSITION) {
+                    alMantener(pos)
+                }
+                true
+            }
         }
-
-        val item = getItem(position)
-        holder.icono.setImageResource(item.iconoResId)
-        holder.nombre.text = item.nombre
-        holder.descripcion.text = item.descripcion
-
-        return view
     }
 
-    private class ViewHolder(
-        val icono: ImageView,
-        val nombre: TextView,
-        val descripcion: TextView
-    )
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Vista {
+        val vista = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_dispositivo_card, parent, false)
+        return Vista(vista)
+    }
+
+    override fun onBindViewHolder(holder: Vista, position: Int) {
+        val item = datos[position]
+        holder.ivIcono.setImageResource(item.iconoResId)
+        holder.tvNombre.text = item.nombre
+        holder.tvDescripcion.text = item.descripcion
+    }
+
+    override fun getItemCount(): Int = datos.size
+
+    fun agregarAlInicio(nuevo: Dispositivo) {
+        datos.add(0, nuevo)
+        notifyItemInserted(0)
+    }
+
+    fun quitar(pos: Int) {
+        if (pos in datos.indices) {
+            datos.removeAt(pos)
+            notifyItemRemoved(pos)
+        }
+    }
 }
+
