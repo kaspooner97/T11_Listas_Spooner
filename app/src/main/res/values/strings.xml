@@ -1,3 +1,9 @@
 <resources>
-    <string name="app_name">T11_Listas_Spooner</string>
+
+    <string name="app_name">T11_Listas_Spooner</string><string name="ver_cuadricula">Ver en cuadrícula</string>
+    <string name="ver_lista">Ver en lista</string>
+    <string name="agregar">Agregar</string>
+    <string name="pista_nuevo">Nombre del dispositivo</string>
+    <string name="descripcion_nueva">Agregado por el usuario</string>
+
 </resources>
